@@ -1,59 +1,101 @@
 # V16 النظام الإداري الداخلي
 
-Local full-stack version: **kept frontend UI** + **own NestJS backend** (no Base44 cloud required).
+**Internal Administrative System** — React UI + own NestJS backend (no Base44 cloud required at runtime).
 
-## Run locally
+**Full guide (what the code is + setup):**  
+→ **[`docs/SETUP_AND_CODE_GUIDE.md`](docs/SETUP_AND_CODE_GUIDE.md)**
 
-### 1. Backend
+---
 
-```bash
-cd backend
-npm install
-npx prisma db push
-npm run seed
-npm run start:dev
-```
+## Quick start
 
-Backend: http://localhost:3000
-
-### 2. Frontend
+### 1. Clone
 
 ```bash
-# from repo root
-npm install
-npm run dev
+git clone https://github.com/joudathashmi/comm-aliapps.git
+cd comm-aliapps
 ```
 
-Frontend: http://localhost:5173
+### 2. Env files
 
-Login: `admin@local.dev` / `admin123`
-
-## Architecture
-
-```
-React UI (src/)
-  → src/api/ownClient.js  (Base44-compatible adapter)
-  → NestJS API (backend/)
-  → SQLite/Postgres via Prisma
-```
-
-## Documentation
-
-| Document | What it covers |
-|----------|----------------|
-| [`docs/APPS_OVERVIEW.md`](docs/APPS_OVERVIEW.md) | **All apps/modules** explained (Approvals, Tasks, Signatures, Wallet, Templates, Settings, Integrations) |
-| [`docs/TASK_MANAGEMENT.md`](docs/TASK_MANAGEMENT.md) | **Task Management** full product & ops guide |
-| [`SYSTEM_DOCUMENTATION.md`](SYSTEM_DOCUMENTATION.md) | Deep hierarchy, entities, approvals, permissions, flows |
-| [`FEATURES.md`](FEATURES.md) | Features + screenshots |
-| [`backend/README.md`](backend/README.md) | API / backend runbook |
-| [`azure-devops/`](azure-devops/) | Standalone rebuild backlog CSV + architecture for marketplace |
-
-## Environment
-
-Frontend `.env`:
+Root `.env`:
 
 ```env
 VITE_API_URL=http://localhost:3000
 ```
 
-Backend `backend/.env` — see backend README for JWT, uploads, Outlook/Teams/SMS keys.
+`backend/.env`:
+
+```env
+DATABASE_URL="file:./dev.db"
+JWT_SECRET="change-me-to-a-long-random-string"
+JWT_EXPIRES_IN="7d"
+PORT=3000
+UPLOAD_DIR=./uploads
+FRONTEND_URL=http://localhost:5173
+```
+
+### 3. Install & seed
+
+```bash
+npm install
+npm run setup:backend
+```
+
+### 4. Run
+
+```bash
+# terminal 1
+npm run dev:backend
+
+# terminal 2
+npm run dev
+```
+
+- UI: http://localhost:5173  
+- API: http://localhost:3000  
+- Login: `admin@local.dev` / `admin123`
+
+---
+
+## What this is
+
+One authenticated workspace with multiple apps:
+
+1. **Dashboard** — overview  
+2. **Financial Approvals** — multi-level payment requests  
+3. **Task Management** — assign/track/recur/report work  
+4. **Signatures** — OTP sign/stamp  
+5. **Card Wallet** — company cards  
+6. **Central Templates** — versioned forms  
+7. **Settings** — users, permissions, org, SMS/email  
+
+Architecture:
+
+```
+React (src/) → ownClient.js → NestJS (backend/) → Prisma → SQLite/Postgres
+```
+
+---
+
+## Documentation
+
+| Doc | Topic |
+|-----|--------|
+| [`docs/SETUP_AND_CODE_GUIDE.md`](docs/SETUP_AND_CODE_GUIDE.md) | **Code explanation + full setup** |
+| [`docs/APPS_OVERVIEW.md`](docs/APPS_OVERVIEW.md) | All apps explained |
+| [`docs/TASK_MANAGEMENT.md`](docs/TASK_MANAGEMENT.md) | Task Management deep dive |
+| [`SYSTEM_DOCUMENTATION.md`](SYSTEM_DOCUMENTATION.md) | Entities, permissions, flows |
+| [`FEATURES.md`](FEATURES.md) | Features + screenshots |
+| [`backend/README.md`](backend/README.md) | Backend API notes |
+| [`azure-devops/`](azure-devops/) | Marketplace rebuild backlog |
+
+---
+
+## Optional PostgreSQL
+
+```bash
+docker compose up -d postgres
+```
+
+Then set `DATABASE_URL` to Postgres and switch Prisma `provider` to `postgresql` (see setup guide).
