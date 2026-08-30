@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Auth user (also exposed as Base44 User entity)
+model User {
+  id                   String   @id @default(cuid())
+  email                String   @unique
+  passwordHash         String
+  full_name            String?
+  display_name         String?
+  phone_number         String?
+  sms_name             String?
+  employee_number      String?
+  profile_image        String?
+  department           String?
+  job_title            String?
+  role                 String   @default("user")
+  company_ids          String   @default("[]")
+  permission_group_ids String   @default("[]")
+  admin_approved       Boolean  @default(false)
+  is_active            Boolean  @default(true)
+  work_periods         String?
+  tasks_card_settings  String?
+  tasks_inbox_card_settings String?
+  tasks_default_view   String?
+  quick_time_defaults  String?
+  sidebar_favorites    String?
+  notes_sidebar_width  Float?
+  created_date         DateTime @default(now())
+  updated_date         DateTime @updatedAt
+}
+
+/// Generic Base44-compatible entity store
+model EntityRecord {
+  id           String   @id @default(cuid())
+  entity       String
+  data         String
+  created_by   String?
+  created_date DateTime @default(now())
+  updated_date DateTime @updatedAt
+
+  @@index([entity])
+  @@index([entity, created_date])
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model UploadedFile {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String
+  mimeType     String?
+  size         Int      @default(0)
+  path         String
+  url          String
+  uploadedBy   String?
+  created_date DateTime @default(now())
+}

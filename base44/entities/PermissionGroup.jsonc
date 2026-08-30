@@ -1,0 +1,187 @@
+{
+  "name": "PermissionGroup",
+  "type": "object",
+  "properties": {
+    "group_name": {
+      "type": "string",
+      "description": "\u0627\u0633\u0645 \u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0627\u062a"
+    },
+    "description": {
+      "type": "string",
+      "description": "\u0648\u0635\u0641 \u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629"
+    },
+    "allow_all_companies": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0645\u0646\u062d \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0629 \u0644\u062c\u0645\u064a\u0639 \u0627\u0644\u0634\u0631\u0643\u0627\u062a \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b"
+    },
+    "allowed_company_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "\u0642\u0627\u0626\u0645\u0629 \u0645\u0639\u0631\u0641\u0627\u062a \u0627\u0644\u0634\u0631\u0643\u0627\u062a \u0627\u0644\u0645\u0633\u0645\u0648\u062d \u0628\u0631\u0624\u064a\u0629 \u0628\u064a\u0627\u0646\u0627\u062a\u0647\u0627"
+    },
+    "allow_all_request_types": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0645\u0646\u062d \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0629 \u0644\u062c\u0645\u064a\u0639 \u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0637\u0644\u0628\u0627\u062a \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b"
+    },
+    "allowed_request_type_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "\u0642\u0627\u0626\u0645\u0629 \u0645\u0639\u0631\u0641\u0627\u062a \u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0637\u0644\u0628\u0627\u062a \u0627\u0644\u0645\u0633\u0645\u0648\u062d \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645\u0647\u0627"
+    },
+    "allow_all_accounting_docs": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0645\u0646\u062d \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0629 \u0644\u062c\u0645\u064a\u0639 \u0648\u062b\u0627\u0626\u0642 \u0627\u0644\u062a\u0642\u064a\u064a\u062f \u0627\u0644\u0645\u062d\u0627\u0633\u0628\u064a \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b"
+    },
+    "allowed_accounting_document_type_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "\u0642\u0627\u0626\u0645\u0629 \u0645\u0639\u0631\u0641\u0627\u062a \u0623\u0646\u0648\u0627\u0639 \u0648\u062b\u0627\u0626\u0642 \u0627\u0644\u062a\u0642\u064a\u064a\u062f \u0627\u0644\u0645\u0633\u0645\u0648\u062d \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645\u0647\u0627"
+    },
+    "allowed_systems": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "dashboard",
+          "approvals",
+          "tasks",
+          "card_wallet",
+          "templates"
+        ]
+      },
+      "default": [
+        "approvals"
+      ],
+      "description": "\u0627\u0644\u0623\u0646\u0638\u0645\u0629 \u0627\u0644\u0645\u0633\u0645\u0648\u062d \u0628\u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u064a\u0647\u0627"
+    },
+    "allowed_screens": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "\u0627\u0644\u0634\u0627\u0634\u0627\u062a \u0627\u0644\u0645\u0633\u0645\u0648\u062d \u0628\u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u064a\u0647\u0627"
+    },
+    "allowed_tabs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "\u0627\u0644\u062a\u0628\u0648\u064a\u0628\u0627\u062a \u0627\u0644\u0645\u0633\u0645\u0648\u062d \u0628\u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u064a\u0647\u0627"
+    },
+    "permissions": {
+      "type": "object",
+      "description": "\u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0627\u062a"
+    },
+    "allowed_user_ids_for_tasks": {
+      "type": "object",
+      "description": "\u0645\u0639\u0631\u0641\u0627\u062a \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u064a\u0646 \u0644\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0631\u0624\u064a\u0629 \u0627\u0644\u0645\u0647\u0627\u0645"
+    },
+    "cw_cards_permissions": {
+      "type": "object",
+      "description": "\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0645\u062f\u062e\u0644\u0627\u062a \u0634\u0627\u0634\u0629 \u0627\u0644\u0628\u0637\u0622\u0642",
+      "properties": {
+        "allow_all": {
+          "type": "boolean",
+          "default": false
+        },
+        "allowed_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "cw_types_permissions": {
+      "type": "object",
+      "description": "\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0645\u062f\u062e\u0644\u0627\u062a \u0634\u0627\u0634\u0629 \u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0628\u0637\u0622\u0642",
+      "properties": {
+        "allow_all": {
+          "type": "boolean",
+          "default": false
+        },
+        "allowed_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "cw_categories_permissions": {
+      "type": "object",
+      "description": "\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0645\u062f\u062e\u0644\u0627\u062a \u0634\u0627\u0634\u0629 \u062a\u0635\u0646\u064a\u0641\u0627\u062a \u0627\u0644\u0628\u0637\u0622\u0642",
+      "properties": {
+        "allow_all": {
+          "type": "boolean",
+          "default": false
+        },
+        "allowed_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "cw_usages_permissions": {
+      "type": "object",
+      "description": "\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0645\u062f\u062e\u0644\u0627\u062a \u0634\u0627\u0634\u0629 \u0627\u0633\u062a\u062e\u062f\u0627\u0645\u0627\u062a \u0627\u0644\u0628\u0637\u0622\u0642",
+      "properties": {
+        "allow_all": {
+          "type": "boolean",
+          "default": false
+        },
+        "allowed_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "cw_issuers_permissions": {
+      "type": "object",
+      "description": "\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0645\u062f\u062e\u0644\u0627\u062a \u0634\u0627\u0634\u0629 \u0627\u0644\u062c\u0647\u0627\u062a \u0627\u0644\u0645\u0635\u062f\u0631\u0629",
+      "properties": {
+        "allow_all": {
+          "type": "boolean",
+          "default": false
+        },
+        "allowed_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "\u0646\u0634\u0637"
+    }
+  },
+  "required": [
+    "group_name"
+  ]
+}

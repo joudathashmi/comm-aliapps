@@ -1,0 +1,208 @@
+import React, { useState } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { ArrowRight, Save } from "lucide-react";
+import { useToast } from "@/components/ui/use-toast";
+
+export default function NewDepartment() {
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  
+  const [companyId, setCompanyId] = useState("");
+  const [departmentNameAr, setDepartmentNameAr] = useState("");
+  const [departmentNameEn, setDepartmentNameEn] = useState("");
+  const [departmentCode, setDepartmentCode] = useState("");
+  const [parentDepartmentId, setParentDepartmentId] = useState("");
+  const [description, setDescription] = useState("");
+  const [isActive, setIsActive] = useState(true);
+
+  const { data: companies = [] } = useQuery({
+    queryKey: ['companies-all'],
+    queryFn: () => base44.entities.Company.list(),
+  });
+
+  const { data: departments = [] } = useQuery({
+    queryKey: ['departments-all'],
+    queryFn: () => base44.entities.Department.list(),
+  });
+
+  const createMutation = useMutation({
+    mutationFn: async () => {
+      if (!companyId) throw new Error("الشركة مطلوبة");
+      if (!departmentNameAr.trim()) throw new Error("اسم القسم مطلوب");
+
+      await base44.entities.Department.create({
+        company_id: companyId,
+        department_name_ar: departmentNameAr,
+        department_name_en: departmentNameEn,
+        department_code: departmentCode,
+        parent_department_id: parentDepartmentId || undefined,
+        description: description,
+        is_active: isActive
+      });
+    },
+    onSuccess: () => {
+      toast({ title: "تم الحفظ ✓", description: "تم إضافة القسم بنجاح" });
+      navigate(createPageUrl("Settings") + "?tab=general");
+      setTimeout(() => {
+        const departmentsTab = document.querySelector('[value="departments"]');
+        if (departmentsTab) departmentsTab.click();
+      }, 100);
+    },
+    onError: (error) => {
+      toast({ title: "خطأ", description: error.message, variant: "destructive" });
+    }
+  });
+
+  const filteredDepartments = companyId 
+    ? departments.filter(d => d.company_id === companyId)
+    : [];
+
+  return (
+    <div className="p-6 md:p-8 min-h-screen bg-gray-50" dir="rtl">
+      <div className="max-w-4xl mx-auto">
+        <div className="flex items-center gap-4 mb-6">
+          <Button variant="ghost" onClick={() => {
+            navigate(createPageUrl("Settings") + "?tab=general");
+            setTimeout(() => {
+              const departmentsTab = document.querySelector('[value="departments"]');
+              if (departmentsTab) departmentsTab.click();
+            }, 100);
+          }}>
+            <ArrowRight className="w-5 h-5" />
+          </Button>
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">إضافة قسم جديد</h1>
+          </div>
+        </div>
+
+        <Card className="shadow-lg border-none">
+          <CardHeader className="border-b bg-gradient-to-r from-blue-50 to-white">
+            <CardTitle>معلومات القسم</CardTitle>
+          </CardHeader>
+          <CardContent className="p-6 space-y-4">
+            <div>
+              <Label>الشركة *</Label>
+              <Select value={companyId} onValueChange={setCompanyId}>
+                <SelectTrigger className="mt-2">
+                  <SelectValue placeholder="اختر الشركة..." />
+                </SelectTrigger>
+                <SelectContent className="text-right">
+                  {companies.map(company => (
+                    <SelectItem key={company.id} value={company.id} className="text-right">
+                      {company.company_name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <Label>اسم القسم *</Label>
+              <Input
+                value={departmentNameAr}
+                onChange={(e) => setDepartmentNameAr(e.target.value)}
+                placeholder="مثال: قسم الموارد البشرية"
+                className="mt-2"
+              />
+            </div>
+
+            <div>
+              <Label>الاسم بالإنجليزية</Label>
+              <Input
+                value={departmentNameEn}
+                onChange={(e) => setDepartmentNameEn(e.target.value)}
+                placeholder="Example: HR Department"
+                className="mt-2"
+              />
+            </div>
+
+            <div>
+              <Label>رمز القسم</Label>
+              <Input
+                value={departmentCode}
+                onChange={(e) => setDepartmentCode(e.target.value)}
+                placeholder="مثال: HR"
+                className="mt-2"
+              />
+            </div>
+
+            <div>
+              <Label>القسم الأب</Label>
+              <Select value={parentDepartmentId} onValueChange={setParentDepartmentId}>
+                <SelectTrigger className="mt-2">
+                  <SelectValue placeholder="اختر القسم الأب (اختياري)..." />
+                </SelectTrigger>
+                <SelectContent className="text-right">
+                  <SelectItem value={null} className="text-right">بدون قسم أب</SelectItem>
+                  {filteredDepartments.map(dept => (
+                    <SelectItem key={dept.id} value={dept.id} className="text-right">
+                      {dept.department_name_ar}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <Label>الوصف</Label>
+              <Textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="وصف القسم..."
+                className="mt-2"
+                rows={4}
+              />
+            </div>
+
+            <div className="flex items-center justify-between">
+              <Label>حالة القسم</Label>
+              <Switch
+                checked={isActive}
+                onCheckedChange={setIsActive}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="flex gap-3 justify-end mt-6">
+          <Button
+            variant="outline"
+            onClick={() => {
+              navigate(createPageUrl("Settings") + "?tab=general");
+              setTimeout(() => {
+                const departmentsTab = document.querySelector('[value="departments"]');
+                if (departmentsTab) departmentsTab.click();
+              }, 100);
+            }}
+          >
+            إلغاء
+          </Button>
+          <Button
+            onClick={() => createMutation.mutate()}
+            disabled={createMutation.isPending}
+            className="btn-primary text-white"
+          >
+            <Save className="w-5 h-5 ml-2" />
+            {createMutation.isPending ? 'جاري الحفظ...' : 'حفظ القسم'}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

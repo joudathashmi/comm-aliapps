@@ -1,0 +1,56 @@
+{
+  "name": "TemplateCategory",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "\u0627\u0633\u0645 \u0627\u0644\u0642\u0633\u0645 \u0623\u0648 \u0627\u0644\u062a\u0635\u0646\u064a\u0641"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "department",
+        "category"
+      ],
+      "default": "department",
+      "description": "\u0646\u0648\u0639 \u0627\u0644\u0639\u0642\u062f\u0629: \u0642\u0633\u0645 \u0631\u0626\u064a\u0633\u064a \u0623\u0648 \u062a\u0635\u0646\u064a\u0641 \u0641\u0631\u0639\u064a"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "\u0645\u0639\u0631\u0641 \u0627\u0644\u062a\u0635\u0646\u064a\u0641 \u0627\u0644\u0623\u0628 (\u0644\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a \u0627\u0644\u0641\u0631\u0639\u064a\u0629)"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "\u0645\u0639\u0631\u0641 \u0627\u0644\u0634\u0631\u0643\u0629 \u0627\u0644\u0645\u0631\u062a\u0628\u0637\u0629"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "\u0627\u0633\u0645 \u0627\u0644\u0634\u0631\u0643\u0629 \u0627\u0644\u0645\u0631\u062a\u0628\u0637\u0629"
+    },
+    "department_id": {
+      "type": "string",
+      "description": "\u0645\u0639\u0631\u0641 \u0627\u0644\u0642\u0633\u0645 \u0627\u0644\u0645\u0631\u062a\u0628\u0637 (\u0645\u0646 \u0643\u064a\u0627\u0646 Department)"
+    },
+    "department_name": {
+      "type": "string",
+      "description": "\u0627\u0633\u0645 \u0627\u0644\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0645\u0631\u062a\u0628\u0637\u0629 (\u0644\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a \u0627\u0644\u0641\u0631\u0639\u064a\u0629)"
+    },
+    "order": {
+      "type": "number",
+      "default": 0,
+      "description": "\u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0639\u0631\u0636"
+    },
+    "icon": {
+      "type": "string",
+      "description": "\u0627\u0633\u0645 \u0627\u0644\u0623\u064a\u0642\u0648\u0646\u0629"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ]
+}

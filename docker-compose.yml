@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: v16-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: v16
+      POSTGRES_PASSWORD: v16
+      POSTGRES_DB: v16
+    ports:
+      - "5432:5432"
+    volumes:
+      - v16_pg_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: v16-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  v16_pg_data:

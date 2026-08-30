@@ -1,0 +1,678 @@
+{
+  "name": "Task",
+  "type": "object",
+  "properties": {
+    "task_number": {
+      "type": "string",
+      "description": "\u0631\u0642\u0645 \u0627\u0644\u0645\u0647\u0645\u0629 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a"
+    },
+    "is_draft": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0647\u0644 \u0627\u0644\u0645\u0647\u0645\u0629 \u0645\u0633\u0648\u062f\u0629"
+    },
+    "draft_created_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "converted_from_draft_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "title": {
+      "type": "string",
+      "description": "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0645\u0647\u0645\u0629"
+    },
+    "description": {
+      "type": "string",
+      "description": "\u0648\u0635\u0641 \u0627\u0644\u0645\u0647\u0645\u0629"
+    },
+    "task_category": {
+      "type": "string",
+      "enum": [
+        "personal",
+        "assigned"
+      ],
+      "default": "assigned"
+    },
+    "task_classification": {
+      "type": "string",
+      "enum": [
+        "task",
+        "meeting"
+      ],
+      "default": "task"
+    },
+    "company_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "multi_parallel",
+        "multi_sequential"
+      ],
+      "default": "individual"
+    },
+    "parent_task_id": {
+      "type": "string"
+    },
+    "template_task_id": {
+      "type": "string"
+    },
+    "status_id": {
+      "type": "string"
+    },
+    "priority_id": {
+      "type": "string"
+    },
+    "assigner_id": {
+      "type": "string"
+    },
+    "assignee_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assignment_type": {
+      "type": "string",
+      "enum": [
+        "execution",
+        "review"
+      ],
+      "default": "execution"
+    },
+    "executor_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "mentioned_assignee_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "current_assignee_index": {
+      "type": "number",
+      "default": 0
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "executor_completed_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "estimated_hours": {
+      "type": "number"
+    },
+    "daily_hours": {
+      "type": "number"
+    },
+    "actual_hours": {
+      "type": "number"
+    },
+    "progress_percentage": {
+      "type": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100
+    },
+    "quality_rating_value": {
+      "type": "number"
+    },
+    "quality_rating_reason": {
+      "type": "string"
+    },
+    "sub_tasks_checklist": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "tempId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "recurrence": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "minutely",
+            "hourly",
+            "daily",
+            "weekly",
+            "biweekly",
+            "monthly",
+            "yearly",
+            "custom"
+          ]
+        },
+        "interval": {
+          "type": "number",
+          "default": 1
+        },
+        "start_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "\u062a\u0627\u0631\u064a\u062e \u0648\u0648\u0642\u062a \u0628\u062f\u0621 \u0627\u0644\u062a\u0643\u0631\u0627\u0631"
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "days_of_week": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "day_of_month": {
+          "type": "number"
+        },
+        "skipped_dates": {
+          "type": "array",
+          "default": [],
+          "description": "\u0627\u0644\u062a\u0648\u0627\u0631\u064a\u062e \u0627\u0644\u0645\u062a\u062e\u0637\u0627\u0629 \u0645\u0639 \u0623\u0633\u0628\u0627\u0628\u0647\u0627",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "skipped_by": {
+                "type": "string"
+              },
+              "skipped_by_name": {
+                "type": "string"
+              },
+              "skipped_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "overridden_dates": {
+          "type": "array",
+          "default": [],
+          "description": "\u0627\u0644\u062a\u0648\u0627\u0631\u064a\u062e \u0627\u0644\u0645\u0639\u062f\u0651\u0644\u0629 (\u062a\u0627\u0631\u064a\u062e \u0623\u0635\u0644\u064a -> \u062a\u0627\u0631\u064a\u062e \u062c\u062f\u064a\u062f)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "original_date": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "new_date": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "manually_generated_dates": {
+          "type": "array",
+          "default": [],
+          "description": "\u0627\u0644\u062a\u0648\u0627\u0631\u064a\u062e \u0627\u0644\u062a\u064a \u062a\u0645 \u062a\u0648\u0644\u064a\u062f\u0647\u0627 \u064a\u062f\u0648\u064a\u0627\u064b \u0639\u0628\u0631 \u0632\u0631 \u062a\u0648\u0644\u064a\u062f \u0627\u0644\u0622\u0646",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "generated_by": {
+                "type": "string"
+              },
+              "generated_by_name": {
+                "type": "string"
+              },
+              "task_id": {
+                "type": "string"
+              },
+              "task_number": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "reminder": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "hours",
+            "days",
+            "weeks",
+            "months"
+          ]
+        },
+        "sent": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "location": {
+      "type": "string"
+    },
+    "link": {
+      "type": "string"
+    },
+    "inbox_item_id": {
+      "type": "string",
+      "description": "\u0645\u0639\u0631\u0641 \u0639\u0646\u0635\u0631 \u0627\u0644\u0648\u0627\u0631\u062f (\u0627\u0644\u0628\u0631\u064a\u062f) \u0627\u0644\u0645\u0631\u062a\u0628\u0637 \u0628\u0647\u0630\u0647 \u0627\u0644\u0645\u0647\u0645\u0629"
+    },
+    "attachments": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "file_uri": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "is_restricted": {
+            "type": "boolean",
+            "default": false
+          },
+          "allowed_permission_group_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "allowed_viewer_emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "uploaded_by": {
+            "type": "string"
+          },
+          "uploaded_date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "requires_signature": {
+            "type": "boolean",
+            "default": false,
+            "description": "\u0647\u0644 \u064a\u062a\u0637\u0644\u0628 \u0647\u0630\u0627 \u0627\u0644\u0645\u0631\u0641\u0642 \u062a\u0648\u0642\u064a\u0639\u0627\u064b"
+          },
+          "required_signer_id": {
+            "type": "string",
+            "description": "\u0645\u0639\u0631\u0641 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u062e\u0648\u0644 \u0628\u0627\u0644\u062a\u0648\u0642\u064a\u0639"
+          },
+          "required_signer_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u062e\u0648\u0644 \u0628\u0627\u0644\u062a\u0648\u0642\u064a\u0639"
+          },
+          "signed_file_url": {
+            "type": "string",
+            "description": "\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0644\u0641 \u0628\u0639\u062f \u0627\u0644\u062a\u0648\u0642\u064a\u0639"
+          },
+          "signed_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "\u062a\u0627\u0631\u064a\u062e \u0648\u0648\u0642\u062a \u0627\u0644\u062a\u0648\u0642\u064a\u0639"
+          },
+          "signed_by": {
+            "type": "string",
+            "description": "\u0628\u0631\u064a\u062f \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u0648\u0642\u0651\u0639"
+          },
+          "signed_by_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u0648\u0642\u0651\u0639"
+          },
+          "requires_stamp": {
+            "type": "boolean",
+            "default": false,
+            "description": "\u0647\u0644 \u064a\u062a\u0637\u0644\u0628 \u0647\u0630\u0627 \u0627\u0644\u0645\u0631\u0641\u0642 \u062e\u062a\u0645\u0627\u064b"
+          },
+          "required_stamper_id": {
+            "type": "string",
+            "description": "\u0645\u0639\u0631\u0641 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u062e\u0648\u0644 \u0628\u0627\u0644\u062a\u062e\u062a\u064a\u0645"
+          },
+          "required_stamper_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u062e\u0648\u0644 \u0628\u0627\u0644\u062a\u062e\u062a\u064a\u0645"
+          },
+          "stamped_file_url": {
+            "type": "string",
+            "description": "\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0644\u0641 \u0628\u0639\u062f \u0627\u0644\u062a\u062e\u062a\u064a\u0645"
+          },
+          "stamped_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "\u062a\u0627\u0631\u064a\u062e \u0648\u0648\u0642\u062a \u0627\u0644\u062a\u062e\u062a\u064a\u0645"
+          },
+          "stamped_by": {
+            "type": "string",
+            "description": "\u0628\u0631\u064a\u062f \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u062e\u062a\u0645"
+          },
+          "stamped_by_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u062e\u062a\u0645"
+          },
+          "requires_signature_and_stamp": {
+            "type": "boolean",
+            "default": false,
+            "description": "\u0647\u0644 \u064a\u062a\u0637\u0644\u0628 \u0647\u0630\u0627 \u0627\u0644\u0645\u0631\u0641\u0642 \u062a\u0648\u0642\u064a\u0639\u0627\u064b \u0648\u062e\u062a\u0645\u0627\u064b \u0645\u0639\u0627\u064b \u0641\u064a \u062c\u0644\u0633\u0629 \u0648\u0627\u062d\u062f\u0629"
+          },
+          "required_signer_and_stamper_id": {
+            "type": "string",
+            "description": "\u0645\u0639\u0631\u0641 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0633\u0624\u0648\u0644 \u0639\u0646 \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0627\u0644\u062e\u062a\u0645 \u0645\u0639\u0627\u064b"
+          },
+          "required_signer_and_stamper_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0633\u0624\u0648\u0644 \u0639\u0646 \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0627\u0644\u062e\u062a\u0645 \u0645\u0639\u0627\u064b"
+          },
+          "signed_and_stamped_file_url": {
+            "type": "string",
+            "description": "\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0644\u0641 \u0628\u0639\u062f \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0627\u0644\u062e\u062a\u0645 \u0645\u0639\u0627\u064b"
+          },
+          "signed_and_stamped_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "\u062a\u0627\u0631\u064a\u062e \u0648\u0648\u0642\u062a \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0627\u0644\u062e\u062a\u0645 \u0645\u0639\u0627\u064b"
+          },
+          "signed_and_stamped_by": {
+            "type": "string",
+            "description": "\u0628\u0631\u064a\u062f \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u0648\u0642\u0651\u0639 \u0648\u062e\u062a\u0645"
+          },
+          "signed_and_stamped_by_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u0648\u0642\u0651\u0639 \u0648\u062e\u062a\u0645"
+          },
+          "allow_multiple_signature_placements": {
+            "type": "boolean",
+            "default": true,
+            "description": "\u0627\u0644\u0633\u0645\u0627\u062d \u0628\u0648\u0636\u0639 \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0641\u064a \u0623\u064a \u0645\u0643\u0627\u0646 (\u0645\u062a\u0639\u062f\u062f) \u0623\u0648 \u0645\u0646\u0637\u0642\u0629 \u0645\u062d\u062f\u062f\u0629 \u0641\u0642\u0637"
+          },
+          "allow_multiple_stamp_placements": {
+            "type": "boolean",
+            "default": true,
+            "description": "\u0627\u0644\u0633\u0645\u0627\u062d \u0628\u0648\u0636\u0639 \u0627\u0644\u062e\u062a\u0645 \u0641\u064a \u0623\u064a \u0645\u0643\u0627\u0646 (\u0645\u062a\u0639\u062f\u062f) \u0623\u0648 \u0645\u0646\u0637\u0642\u0629 \u0645\u062d\u062f\u062f\u0629 \u0641\u0642\u0637"
+          },
+          "signature_zones": {
+            "type": "array",
+            "description": "\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u062a\u0648\u0642\u064a\u0639/\u0627\u0644\u062e\u062a\u0645/\u0627\u0644\u0646\u0635 \u0627\u0644\u0645\u0633\u0645\u0648\u062d \u0628\u0647\u0627 (\u062a\u064f\u062d\u062f\u064e\u0651\u062f \u0645\u0646 \u0642\u0650\u0628\u064e\u0644 \u0627\u0644\u0645\u0646\u0634\u0626)",
+            "default": [],
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "pageIndex": {
+                  "type": "number"
+                },
+                "xPct": {
+                  "type": "number"
+                },
+                "yPct": {
+                  "type": "number"
+                },
+                "wPct": {
+                  "type": "number"
+                },
+                "hPct": {
+                  "type": "number"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "signature",
+                    "stamp",
+                    "text",
+                    "both"
+                  ]
+                }
+              }
+            }
+          },
+          "requires_text": {
+            "type": "boolean",
+            "default": false,
+            "description": "\u0647\u0644 \u064a\u062a\u0637\u0644\u0628 \u0647\u0630\u0627 \u0627\u0644\u0645\u0631\u0641\u0642 \u0625\u0636\u0627\u0641\u0629 \u0646\u0635"
+          },
+          "required_text_signer_id": {
+            "type": "string",
+            "description": "\u0645\u0639\u0631\u0641 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0633\u0624\u0648\u0644 \u0639\u0646 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0646\u0635"
+          },
+          "required_text_signer_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0633\u0624\u0648\u0644 \u0639\u0646 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0646\u0635"
+          },
+          "text_content": {
+            "type": "string",
+            "description": "\u0645\u062d\u062a\u0648\u0649 \u0627\u0644\u0646\u0635 \u0627\u0644\u0645\u062d\u062f\u062f \u0645\u0633\u0628\u0642\u0627\u064b \u0645\u0646 \u0627\u0644\u0645\u0646\u0634\u0626 (\u0641\u0627\u0631\u063a = \u0627\u0644\u0645\u0646\u0641\u0630 \u064a\u0643\u062a\u0628\u0647)"
+          },
+          "text_preset_by_creator": {
+            "type": "boolean",
+            "default": false,
+            "description": "\u0647\u0644 \u0627\u0644\u0646\u0635 \u0645\u062d\u062f\u062f \u0645\u0633\u0628\u0642\u0627\u064b \u0645\u0646 \u0627\u0644\u0645\u0646\u0634\u0626 (true) \u0623\u0645 \u0627\u0644\u0645\u0646\u0641\u0630 \u064a\u0643\u062a\u0628\u0647 (false)"
+          },
+          "text_formatting_by_executor": {
+            "type": "boolean",
+            "default": false,
+            "description": "\u0647\u0644 \u0627\u0644\u0645\u0646\u0641\u0630 \u064a\u062a\u062d\u0643\u0645 \u0641\u064a \u062a\u0646\u0633\u064a\u0642 \u0627\u0644\u0646\u0635 (true) \u0623\u0645 \u0627\u0644\u062a\u0646\u0633\u064a\u0642 \u0645\u062d\u062f\u062f \u0645\u0633\u0628\u0642\u0627\u064b \u0645\u0646 \u0627\u0644\u0645\u0646\u0634\u0626 (false)"
+          },
+          "text_font_family": {
+            "type": "string",
+            "default": "Arial",
+            "description": "\u0646\u0648\u0639 \u062e\u0637 \u0627\u0644\u0646\u0635"
+          },
+          "text_font_size": {
+            "type": "number",
+            "default": 16,
+            "description": "\u062d\u062c\u0645 \u062e\u0637 \u0627\u0644\u0646\u0635"
+          },
+          "text_bold": {
+            "type": "boolean",
+            "default": false,
+            "description": "\u0646\u0635 \u0639\u0631\u064a\u0636"
+          },
+          "text_italic": {
+            "type": "boolean",
+            "default": false,
+            "description": "\u0646\u0635 \u0645\u0627\u0626\u0644"
+          },
+          "text_underline": {
+            "type": "boolean",
+            "default": false,
+            "description": "\u0646\u0635 \u062a\u062d\u062a\u0647 \u062e\u0637"
+          },
+          "text_color": {
+            "type": "string",
+            "default": "#111111",
+            "description": "\u0644\u0648\u0646 \u0627\u0644\u0646\u0635"
+          },
+          "allow_multiple_text_placements": {
+            "type": "boolean",
+            "default": true,
+            "description": "\u0627\u0644\u0633\u0645\u0627\u062d \u0628\u0648\u0636\u0639 \u0646\u0635 \u0641\u064a \u0623\u064a \u0645\u0643\u0627\u0646 (\u0645\u062a\u0639\u062f\u062f) \u0623\u0648 \u0645\u0646\u0637\u0642\u0629 \u0645\u062d\u062f\u062f\u0629 \u0641\u0642\u0637"
+          },
+          "requires_signature_stamp_and_text": {
+            "type": "boolean",
+            "default": false,
+            "description": "\u0647\u0644 \u064a\u062a\u0637\u0644\u0628 \u0647\u0630\u0627 \u0627\u0644\u0645\u0631\u0641\u0642 \u062a\u0648\u0642\u064a\u0639\u0627\u064b \u0648\u062e\u062a\u0645\u0627\u064b \u0648\u0646\u0635\u0627\u064b \u0645\u0639\u0627\u064b \u0641\u064a \u062c\u0644\u0633\u0629 \u0648\u0627\u062d\u062f\u0629"
+          },
+          "required_sig_stamp_text_user_id": {
+            "type": "string",
+            "description": "\u0645\u0639\u0631\u0641 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0633\u0624\u0648\u0644 \u0639\u0646 \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0627\u0644\u062e\u062a\u0645 \u0648\u0627\u0644\u0646\u0635 \u0645\u0639\u0627\u064b"
+          },
+          "required_sig_stamp_text_user_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0633\u0624\u0648\u0644 \u0639\u0646 \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0627\u0644\u062e\u062a\u0645 \u0648\u0627\u0644\u0646\u0635 \u0645\u0639\u0627\u064b"
+          },
+          "signed_stamped_text_file_url": {
+            "type": "string",
+            "description": "\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0644\u0641 \u0628\u0639\u062f \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0627\u0644\u062e\u062a\u0645 \u0648\u0627\u0644\u0646\u0635 \u0645\u0639\u0627\u064b"
+          },
+          "signed_stamped_text_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "\u062a\u0627\u0631\u064a\u062e \u0648\u0648\u0642\u062a \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0627\u0644\u062e\u062a\u0645 \u0648\u0627\u0644\u0646\u0635 \u0645\u0639\u0627\u064b"
+          },
+          "signed_stamped_text_by": {
+            "type": "string",
+            "description": "\u0628\u0631\u064a\u062f \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u0648\u0642\u0651\u0639 \u0648\u062e\u062a\u0645 \u0648\u0623\u0636\u0627\u0641 \u0627\u0644\u0646\u0635"
+          },
+          "signed_stamped_text_by_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u0648\u0642\u0651\u0639 \u0648\u062e\u062a\u0645 \u0648\u0623\u0636\u0627\u0641 \u0627\u0644\u0646\u0635"
+          },
+          "requires_signature_and_text": {
+            "type": "boolean",
+            "default": false,
+            "description": "\u0647\u0644 \u064a\u062a\u0637\u0644\u0628 \u0647\u0630\u0627 \u0627\u0644\u0645\u0631\u0641\u0642 \u062a\u0648\u0642\u064a\u0639\u0627\u064b \u0648\u0646\u0635\u0627\u064b \u0645\u0639\u0627\u064b \u0641\u064a \u062c\u0644\u0633\u0629 \u0648\u0627\u062d\u062f\u0629 (\u0628\u062f\u0648\u0646 \u062e\u062a\u0645)"
+          },
+          "required_sig_text_user_id": {
+            "type": "string",
+            "description": "\u0645\u0639\u0631\u0641 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0633\u0624\u0648\u0644 \u0639\u0646 \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0627\u0644\u0646\u0635 \u0645\u0639\u0627\u064b"
+          },
+          "required_sig_text_user_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0633\u0624\u0648\u0644 \u0639\u0646 \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0627\u0644\u0646\u0635 \u0645\u0639\u0627\u064b"
+          },
+          "signed_text_file_url": {
+            "type": "string",
+            "description": "\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0644\u0641 \u0628\u0639\u062f \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0646\u0635"
+          },
+          "signed_text_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "\u062a\u0627\u0631\u064a\u062e \u0648\u0648\u0642\u062a \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0648\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0646\u0635"
+          },
+          "signed_text_by": {
+            "type": "string",
+            "description": "\u0628\u0631\u064a\u062f \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u0648\u0642\u0651\u0639 \u0648\u0623\u0636\u0627\u0641 \u0627\u0644\u0646\u0635"
+          },
+          "signed_text_by_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u0648\u0642\u0651\u0639 \u0648\u0623\u0636\u0627\u0641 \u0627\u0644\u0646\u0635"
+          },
+          "text_only_file_url": {
+            "type": "string",
+            "description": "\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0644\u0641 \u0628\u0639\u062f \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0646\u0635 (\u0646\u0635 \u0641\u0642\u0637 \u0628\u062f\u0648\u0646 \u062a\u0648\u0642\u064a\u0639 \u0623\u0648 \u062e\u062a\u0645)"
+          },
+          "text_only_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "\u062a\u0627\u0631\u064a\u062e \u0648\u0648\u0642\u062a \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0646\u0635"
+          },
+          "text_only_by": {
+            "type": "string",
+            "description": "\u0628\u0631\u064a\u062f \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u0623\u0636\u0627\u0641 \u0627\u0644\u0646\u0635"
+          },
+          "text_only_by_name": {
+            "type": "string",
+            "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0630\u064a \u0623\u0636\u0627\u0641 \u0627\u0644\u0646\u0635"
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "last_updated_by": {
+      "type": "string"
+    },
+    "previous_status_id": {
+      "type": "string"
+    },
+    "allow_checkmark_symbols": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0627\u0644\u0633\u0645\u0627\u062d \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0631\u0645\u0648\u0632 \u0635\u062d \u2705 \u0648\u062e\u0637\u0623 \u274c \u0628\u0627\u0644\u0633\u062d\u0628 \u0648\u0627\u0644\u0625\u0641\u0644\u0627\u062a \u0639\u0644\u0649 \u0645\u0631\u0641\u0642\u0627\u062a \u0627\u0644\u0645\u0647\u0645\u0629"
+    },
+    "sms_enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "sms_assignments": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "assignee_id": {
+            "type": "string"
+          },
+          "company_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "assigner_id"
+  ]
+}

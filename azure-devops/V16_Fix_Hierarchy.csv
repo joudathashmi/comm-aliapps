@@ -1,0 +1,132 @@
+﻿ID,Work Item Type,Title 1,Title 2,Title 3
+144,Epic,1. Postgres foundation & migrations,,
+145,Issue,,Run API on PostgreSQL locally,
+146,Task,,,1.1 Add docker-compose Postgres service with volume and DATABASE_URL
+147,Task,,,1.2 Convert Prisma schema to PostgreSQL provider
+148,Task,,,1.3 Baseline migration + migrate/seed npm scripts
+149,Task,,,1.4 Health endpoint /api/v1/health with DB check
+150,Epic,2. Remove Base44 & third-party SDK lock-in,,
+151,Issue,,Ship with zero Base44 runtime dependency,
+152,Task,,,2.1 Purge @base44 packages and vite plugin from package.json
+153,Task,,,2.2 Replace remaining Base44 client calls with own API client
+154,Task,,,2.3 Remove Base44 URLs and app-params leftovers
+155,Task,,,2.4 Document standalone .env.example (FE+BE) with no Base44 keys
+156,Epic,3. Tenant model for marketplace installs,,
+157,Issue,,Isolate customer data by tenant,
+158,Task,,,3.1 Add Tenant table and seed default tenant
+159,Task,,,3.2 Add tenant_id FKs to core domain tables
+160,Task,,,3.3 TenantContext middleware (JWT claim / host)
+161,Task,,,3.4 Update seed for one demo tenant + admin
+162,Epic,4. Standalone identity & user management,,
+163,Issue,,Own register login and admin approval,
+164,Task,,,4.1 Postgres User model (email hash active admin_approved)
+165,Task,,,4.2 Auth APIs: register login refresh logout
+166,Task,,,4.3 Admin approve/activate user APIs
+167,Task,,,4.4 Wire Login UI to standalone auth and route guards
+168,Epic,5. RBAC permission groups,,
+169,Issue,,Permission groups control systems screens and API,
+170,Task,,,5.1 PermissionGroup + membership tables
+171,Task,,,5.2 NestJS RequireSystem / RequirePermission guards
+172,Task,,,5.3 Wire Settings Users & Permission Groups UI
+173,Task,,,5.4 Seed Admin and Employee default groups
+174,Epic,6. Org master data Companies & Departments,,
+175,Issue,,Companies and department trees in Postgres,
+176,Task,,,6.1 Company and Department Prisma models
+177,Task,,,6.2 REST CRUD + list/filter endpoints
+178,Task,,,6.3 Wire Settings org tabs to new APIs
+179,Epic,7. Banks & request-type configuration,,
+180,Issue,,Configure banks and request types,
+181,Task,,,7.1 Bank and RequestType tables + migrations
+182,Task,,,7.2 CRUD APIs for banks and request types
+183,Task,,,7.3 Wire Approvals settings tabs (RequestTypes Banks)
+184,Epic,8. Approval policies & numbering,,
+185,Issue,,Approval chains and company request numbers,
+186,Task,,,8.1 ApprovalPolicy tables (levels roles/users)
+187,Task,,,8.2 Request number sequence per company
+188,Task,,,8.3 API to resolve next approvers for a request
+189,Epic,9. Financial requests CRUD & board,,
+190,Issue,,Requests Kanban against Postgres,
+191,Task,,,9.1 Request table + status enum + money fields
+192,Task,,,9.2 List/filter/search request APIs for Kanban
+193,Task,,,9.3 Create/update draft request APIs
+194,Task,,,9.4 Wire Requests board UI to own APIs
+195,Epic,10. Request attachments uploads,,
+196,Issue,,Attach files to requests without Base44 storage,
+197,Task,,,10.1 Upload table + local storage driver
+198,Task,,,10.2 Upload/download endpoints with authz
+199,Task,,,10.3 Wire attachment UI on New/Edit Request
+200,Epic,11. Approval actions workflow,,
+201,Issue,,Approve reject return with history,
+202,Task,,,11.1 RequestAction / history table
+203,Task,,,11.2 Approve reject return API endpoints
+204,Task,,,11.3 Wire RequestDetails action UI and timeline
+205,Task,,,11.4 In-app notification on decision
+206,Epic,12. Recurring financial requests,,
+207,Issue,,Schedule recurring requests into confirmation queue,
+208,Task,,,12.1 RecurringRequest schedule tables
+209,Task,,,12.2 Generator job for pending-confirmation requests
+210,Task,,,12.3 Wire RecurringRequests UI pages
+211,Epic,13. Approvals performance report,,
+212,Issue,,Approvals report and dashboard metrics from Postgres,
+213,Task,,,13.1 Aggregate endpoints (delayed stalled throughput)
+214,Task,,,13.2 Wire RequestsReport + dashboard widgets
+215,Task,,,13.3 Add indexes for report filters
+216,Epic,14. Tasks core CRUD & workspace,,
+217,Issue,,Tasks workspace on Postgres,
+218,Task,,,14.1 Task + TaskAssignee tables
+219,Task,,,14.2 Task list/filter APIs (time buckets assigned-to-me)
+220,Task,,,14.3 Create/update/complete task APIs
+221,Task,,,14.4 Wire TasksList UI to own APIs
+222,Epic,15. Task views calendar report settings,,
+223,Issue,,Calendar recurring tasks report and settings,
+224,Task,,,15.1 Calendar feed API by date range
+225,Task,,,15.2 Recurring tasks schedule + generator
+226,Task,,,15.3 TasksReport aggregates + UI wire
+227,Task,,,15.4 TaskStatus/Priority settings tables + UI
+228,Epic,16. Digital signatures & stamps,,
+229,Issue,,Sign stamp OTP and history on own stack,
+230,Task,,,16.1 Signature/Stamp tables + file links
+231,Task,,,16.2 OTP issue/verify service with rate limit
+232,Task,,,16.3 Wire SignDocument + SignatureHistory UI
+233,Epic,17. Card wallet domain,,
+234,Issue,,Card wallet tabs on Postgres,
+235,Task,,,17.1 Card wallet Prisma models
+236,Task,,,17.2 CRUD + overview metrics APIs
+237,Task,,,17.3 Wire CardWallet page tabs
+238,Epic,18. Central templates & categories,,
+239,Issue,,Templates library with version approval,
+240,Task,,,18.1 Template TemplateVersion Category tables
+241,Task,,,18.2 Template CRUD + version approve APIs
+242,Task,,,18.3 Wire TemplatesList Categories NewTemplate UI
+243,Epic,19. Notes notifications & favorites,,
+244,Issue,,Shell notes notifications favorites persistence,
+245,Task,,,19.1 Note Notification Favorite tables
+246,Task,,,19.2 APIs for notes notifications favorites
+247,Task,,,19.3 Wire header shell components
+248,Epic,20. i18n AR/EN product polish,,
+249,Issue,,Full bilingual AR/EN UI for marketplace,
+250,Task,,,20.1 Expand translations dictionary for main modules
+251,Task,,,20.2 Replace hardcoded Arabic on top pages
+252,Task,,,20.3 Verify bilingual master-data preview sync
+253,Epic,21. Integrations adapters Outlook Teams SMS,,
+254,Issue,,Optional Outlook Teams SMS adapters,
+255,Task,,,21.1 Define IntegrationPort interfaces (Mail Chat Sms)
+256,Task,,,21.2 Implement SMS + mail adapters from env
+257,Task,,,21.3 Wire Email/SMS settings tabs
+258,Epic,22. Marketplace packaging & first-run,,
+259,Issue,,One-command install for marketplace buyers,
+260,Task,,,22.1 Production Dockerfile for API and UI
+261,Task,,,22.2 Install guide + production .env.example
+262,Task,,,22.3 First-run seed script (tenant + admin from env)
+263,Task,,,22.4 Post-install smoke test script
+264,Epic,23. Security hardening for marketplace,,
+265,Issue,,Production security baseline,
+266,Task,,,23.1 Rate-limit auth and OTP routes
+267,Task,,,23.2 Helmet CORS upload size validation
+268,Task,,,23.3 Verify gitignore blocks secrets DB uploads
+269,Epic,24. Parity QA & cutover checklist,,
+270,Issue,,Confirm feature parity without Base44,
+271,Task,,,24.1 Write module parity checklist
+272,Task,,,24.2 E2E smoke: login request approve task
+273,Task,,,24.3 Network audit: zero Base44 calls
+274,Task,,,24.4 Fix P0 parity gaps found in QA

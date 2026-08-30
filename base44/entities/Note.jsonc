@@ -1,0 +1,39 @@
+{
+  "name": "Note",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0635\u0641\u062d\u0629"
+    },
+    "icon": {
+      "type": "string",
+      "default": "\ud83d\udcc4",
+      "description": "\u0623\u064a\u0642\u0648\u0646\u0629 \u0627\u0644\u0635\u0641\u062d\u0629"
+    },
+    "content": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "default": [],
+      "description": "\u0643\u062a\u0644 \u0627\u0644\u0645\u062d\u062a\u0648\u0649"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "\u0645\u0639\u0631\u0641 \u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0623\u0645"
+    },
+    "order": {
+      "type": "number",
+      "default": 0
+    },
+    "is_favorite": {
+      "type": "boolean",
+      "default": false
+    },
+    "cover_image": {
+      "type": "string"
+    }
+  },
+  "required": []
+}
