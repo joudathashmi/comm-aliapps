@@ -2,27 +2,28 @@
 # Internal Administrative System — Detailed Documentation
 
 **App name (config):** `V16 النظام الإداري الداخلي`  
-**Platform:** Base44 (React + Vite frontend, Base44 entities & cloud functions)  
-**App ID:** `690fe28d8800dbfd38a39b22`  
-**UI language:** Arabic (RTL primary)
+**Platform:** Standalone React + Vite frontend · NestJS + Prisma backend (Base44 cloud **not** required)  
+**UI language:** Arabic (RTL primary) + English toggle  
+**App catalog:** [`docs/APPS_OVERVIEW.md`](docs/APPS_OVERVIEW.md)  
+**Task Management guide:** [`docs/TASK_MANAGEMENT.md`](docs/TASK_MANAGEMENT.md)
 
 ---
 
 ## 1. What This System Is
 
-This is an **internal enterprise operations platform** for an organization (typically Arabic-speaking / KSA, amounts default to **SAR**). It consolidates several operational domains into one authenticated workspace:
+This is an **internal enterprise operations platform** for an organization (typically Arabic-speaking / KSA, amounts default to **SAR**). It consolidates several operational **apps** into one authenticated workspace:
 
-| Domain | Purpose |
+| App / Domain | Purpose |
 |--------|---------|
 | **Financial Approvals** | Multi-level approval of payment / financial requests |
-| **Task Management** | Assign, track, recur, and report on work |
+| **Task Management** | Assign, track, recur, and report on work — see [`docs/TASK_MANAGEMENT.md`](docs/TASK_MANAGEMENT.md) |
 | **Digital Signatures & Stamps** | Sign/stamp documents with OTP verification |
 | **Card Wallet** | Inventory of company cards, issuers, usages |
 | **Central Templates** | Controlled document templates with version approval |
 | **Notes & Notifications** | Personal notes and in-app alerts |
-| **Integrations** | Outlook mail/calendar, Microsoft Teams, SMS |
+| **Integrations** | Outlook mail/calendar, Microsoft Teams, SMS (optional) |
 
-It is **not** a public website. Access is gated by Base44 auth plus **admin approval** (`User.admin_approved`) and **permission groups**.
+It is **not** a public website. Access is gated by **own JWT auth**, **admin approval** (`User.admin_approved`), and **permission groups**.
 
 ---
 
@@ -242,6 +243,8 @@ Templates that generate `Request` records on a schedule:
 
 ### 5.2 Task Management System (نظام إدارة المهام)
 
+> **Full guide:** [`docs/TASK_MANAGEMENT.md`](docs/TASK_MANAGEMENT.md) — screens, lifecycle, permissions, integrations, developer map, acceptance checklist.
+
 **Purpose:** Personal and assigned work tracking with collaboration, recurrence, bulk ops, and reporting.
 
 #### Task structure
@@ -272,6 +275,12 @@ Multi-assignee modes:
 - **Individual** — one path  
 - **Multi parallel** — several people at once  
 - **Multi sequential** — handoff by `current_assignee_index`  
+
+#### Main screens
+- **Tasks workspace** (`TasksList`) — inbox, drafts, board, filters, calendar  
+- **Recurring tasks** — schedule templates + generator  
+- **Tasks report** — volume / performance  
+- **Task settings** — statuses, priorities, defaults  
 
 #### Recurring tasks
 Generated/managed via recurring task screens and backend functions (`automatedTasksGeneration`, `automatedTasksTick`, `generateTaskNow`, etc.).

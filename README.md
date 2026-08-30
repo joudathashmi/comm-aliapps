@@ -1,6 +1,6 @@
 # V16 النظام الإداري الداخلي
 
-Local full-stack version: **kept Base44 frontend** + **own NestJS backend** (no Base44 cloud required).
+Local full-stack version: **kept frontend UI** + **own NestJS backend** (no Base44 cloud required).
 
 ## Run locally
 
@@ -37,7 +37,16 @@ React UI (src/)
   → SQLite/Postgres via Prisma
 ```
 
-See [SYSTEM_DOCUMENTATION.md](SYSTEM_DOCUMENTATION.md) for product hierarchy and [backend/README.md](backend/README.md) for API details.
+## Documentation
+
+| Document | What it covers |
+|----------|----------------|
+| [`docs/APPS_OVERVIEW.md`](docs/APPS_OVERVIEW.md) | **All apps/modules** explained (Approvals, Tasks, Signatures, Wallet, Templates, Settings, Integrations) |
+| [`docs/TASK_MANAGEMENT.md`](docs/TASK_MANAGEMENT.md) | **Task Management** full product & ops guide |
+| [`SYSTEM_DOCUMENTATION.md`](SYSTEM_DOCUMENTATION.md) | Deep hierarchy, entities, approvals, permissions, flows |
+| [`FEATURES.md`](FEATURES.md) | Features + screenshots |
+| [`backend/README.md`](backend/README.md) | API / backend runbook |
+| [`azure-devops/`](azure-devops/) | Standalone rebuild backlog CSV + architecture for marketplace |
 
 ## Environment
 
